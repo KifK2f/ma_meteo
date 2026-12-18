@@ -1,20 +1,29 @@
-class ApiResponse {
+import 'package:ma_meteo/services/data_convertor.dart';
+
+class APIResponse {
   String cod;
   int message;
   int cnt;
   List<Forecast> list;
   City city;
 
-  ApiResponse(this.cod, this.message, this.list, this.cnt, this.city);
+  APIResponse(this.cod, this.message, this.cnt, this.list, this.city);
+
+  APIResponse.fromJson(Map<String, dynamic> map) :
+      cod = map["cod"],
+      message = map["message"],
+      cnt = map["cnt"],
+      list = DataConvertor().listMappable(map["list"]).map((e) => Forecast.fromJson(e)).toList(),
+      city = City.fromJson(map["city"]);
 }
 
 class City {
   String name;
   String country;
-  int population;
-  int timezone;
-  int sunrise;
-  int sunset;
+  double population;
+  double timezone;
+  double sunrise;
+  double sunset;
   City(
       this.name,
       this.country,
@@ -23,6 +32,15 @@ class City {
       this.sunrise,
       this.sunset,
       );
+
+  City.fromJson(Map<String, dynamic> map):
+      name = map["name"],
+      country = map["country"],
+      population = map["population"].toDouble(),
+      timezone = map["timezone"].toDouble(),
+      sunrise = map["sunrise"].toDouble(),
+      sunset = map["sunset"].toDouble();
+
 }
 
 class Forecast {
@@ -33,7 +51,7 @@ class Forecast {
   Clouds clouds;
   int visibility;
   double pop;
-  Rain rain;
+  Rain? rain;
   Sys sys;
   String dt_txt;
 
@@ -50,6 +68,18 @@ class Forecast {
       this.dt_txt,
       );
 
+  Forecast.fromJson(Map<String, dynamic> map):
+        dt = map["dt"],
+        main = Main.fromJson(map["main"]),
+        weather = DataConvertor().listMappable(map["weather"]).map((e) => Weather.fromJson(e)).toList(), //Car Weather est une liste imbriqué dans un liste
+        wind = Wind.fromJson(map["wind"]),
+        clouds = Clouds.fromJson(map["clouds"]),
+        visibility = map["visibility"],
+        pop = map["pop"].toDouble(),
+        rain = map["rain"] != null ? Rain.fromJson(map["rain"]) : null,
+        sys = Sys.fromJson(map["sys"]),
+        dt_txt = map["dt_txt"];
+
 }
 
 class Main {
@@ -57,10 +87,10 @@ class Main {
   double feels_like;
   double temp_min;
   double temp_max;
-  int pressure;
-  int sea_level;
-  int grnd_level;
-  int humidity;
+  double pressure;
+  double sea_level;
+  double grnd_level;
+  double humidity;
   double temp_kf;
 
   Main(
@@ -74,6 +104,17 @@ class Main {
       this.humidity,
       this.temp_kf,
       );
+
+  Main.fromJson(Map<String, dynamic> map):
+        temp = map["temp"].toDouble(),
+        feels_like = map["feels_like"].toDouble(),
+        temp_min = map["temp_min"].toDouble(),
+        temp_max = map["temp_max"].toDouble(),
+        pressure = map["pressure"].toDouble(),
+        sea_level = map["sea_level"].toDouble(),
+        grnd_level = map["grnd_level"].toDouble(),
+        humidity = map["humidity"].toDouble(),
+        temp_kf = map["temp_kf"].toDouble();
 
 }
 
@@ -90,12 +131,21 @@ class Weather {
       this.icon,
       );
 
+  Weather.fromJson(Map<String, dynamic> map):
+        id = map["id"],
+        main = map["main"],
+        description = map["description"],
+        icon = map["icon"];
+
 }
 
 class Clouds {
   int all;
 
   Clouds(this.all);
+
+  Clouds.fromJson(Map<String, dynamic> map):
+        all = map["all"];
 
 }
 
@@ -110,6 +160,11 @@ class Wind{
       this.gust,
       );
 
+  Wind.fromJson(Map<String, dynamic> map):
+        speed = map["speed"].toDouble(),
+        deg = map["deg"],
+        gust = map["gust"].toDouble();
+
 }
 
 class Rain {
@@ -117,12 +172,18 @@ class Rain {
 
   Rain(this.threehours);
 
+  Rain.fromJson(Map<String, dynamic> map):
+        threehours = map["3h"].toDouble();
+
 }
 
 class Sys {
   String pod;
 
   Sys(this.pod);
+
+  Sys.fromJson(Map<String, dynamic> map):
+        pod = map["pod"];
 
 }
 
