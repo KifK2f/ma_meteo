@@ -49,7 +49,13 @@ class LocationService {
   }
 
 
-  //Convertir ville en posirion
-
+  //Convertir ville en position
+  Future<GeoPosition?> getCoordsFromCity(String city) async {
+    final geo = geocoding.Geocoding();
+    final placemarks = await geo.locationFromAddress(city);
+    if (placemarks.isEmpty) return null;
+    final bestChoice = placemarks.first;
+    return GeoPosition(city: city, lat: bestChoice.latitude, lon: bestChoice.longitude);
+  }
 
 }

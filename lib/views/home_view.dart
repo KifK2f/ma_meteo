@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:location/location.dart';
 import 'package:ma_meteo/model/geo_position.dart';
+import 'package:ma_meteo/services/api_service.dart';
 import 'package:ma_meteo/services/location_service.dart';
 
 class HomeView extends StatefulWidget {
@@ -33,6 +34,7 @@ class HomeState extends State<HomeView> {
     if (loc != null){
       setState(() {
         userPosition = loc;
+        ApiService().callApi(userPosition!);
       });
     }
   }
