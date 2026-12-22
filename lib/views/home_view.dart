@@ -4,6 +4,7 @@ import 'package:ma_meteo/model/api_response.dart';
 import 'package:ma_meteo/model/geo_position.dart';
 import 'package:ma_meteo/services/api_service.dart';
 import 'package:ma_meteo/services/location_service.dart';
+import 'package:ma_meteo/views/forecast_view.dart';
 
 class HomeView extends StatefulWidget {
 
@@ -27,7 +28,7 @@ class HomeState extends State<HomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(userPosition?.city ?? "Ma météo"), backgroundColor: Colors.blue, foregroundColor: Colors.white,),
-      body: Center(child: Text("Notre réponse : ${apiResponse?.cnt ?? 0}"),),
+      body: ForecastView(response: apiResponse,),
     );
   }
 
