@@ -27,18 +27,18 @@ class LocationService {
     // geo.placemarkFromCoordinates() convertit les coordonnées GPS en adresses.
     final geo = geocoding.Geocoding();
     List<geocoding.Placemark> placemarks = await geo.placemarkFromCoordinates(lat, lon);
-    print(placemarks);
-    for (final placemark in placemarks) {
-      print("Postal code: ${placemark.postalCode}");
-      print("Administrative area: ${placemark.administrativeArea}");
-      print("Subadministrative area: ${placemark.subAdministrativeArea}");
-      print("Locality: ${placemark.locality}");
-      print("Sublocality: ${placemark.subLocality}");
-      print("Thoroughfare: ${placemark.thoroughfare}");
-      print("Subthoroughfare: ${placemark.subThoroughfare}");
-      print("Name: ${placemark.name}");
-      print("Street: ${placemark.street}");
-    }
+    // print(placemarks);
+    // for (final placemark in placemarks) {
+    //   print("Postal code: ${placemark.postalCode}");
+    //   print("Administrative area: ${placemark.administrativeArea}");
+    //   print("Subadministrative area: ${placemark.subAdministrativeArea}");
+    //   print("Locality: ${placemark.locality}");
+    //   print("Sublocality: ${placemark.subLocality}");
+    //   print("Thoroughfare: ${placemark.thoroughfare}");
+    //   print("Subthoroughfare: ${placemark.subThoroughfare}");
+    //   print("Name: ${placemark.name}");
+    //   print("Street: ${placemark.street}");
+    // }
     final firstChoice = placemarks.first;
     final GeoPosition geoPosition = GeoPosition(
         city: firstChoice.locality ?? "",

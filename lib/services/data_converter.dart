@@ -21,7 +21,7 @@ class DataConverter {
     List<GroupedWeather> daily = [];
     response.list.forEach((forecast){
       var date = DateTime.fromMillisecondsSinceEpoch(forecast.dt * 1000);
-      String day = dayFromInt(date.day);
+      String day = dayFromInt(date.weekday);
       // Récupére l'here actuelle'
       int hour = date.hour;
       int min = forecast.main.temp_min.toInt();
@@ -35,7 +35,9 @@ class DataConverter {
       } else {
         if (daily[index].min > min) daily[index].min = min;
         if (daily[index].max < max) daily[index].max = max;
-        if (hour == 12) {
+        // print(hour);
+        if (hour == 12 || hour == 13 || hour == 14) {//Montrere la description de l'heure plus chaud de la journée
+          // print("L'heure sélectionné est $hour pour icone: $icon");
           daily[index].description = description;
           daily[index].icon = icon;
         }

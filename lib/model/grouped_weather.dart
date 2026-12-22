@@ -6,4 +6,8 @@ class GroupedWeather {
   String day;
 
   GroupedWeather(this.min, this.max, this.description, this.icon, this.day);
+
+  String minAndMax(){
+    return "Min: $min°C - Max: $max°C";
+  }
 }
