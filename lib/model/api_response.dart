@@ -1,4 +1,4 @@
-import 'package:ma_meteo/services/data_convertor.dart';
+import 'package:ma_meteo/services/data_converter.dart';
 
 class APIResponse {
   String cod;
@@ -13,7 +13,7 @@ class APIResponse {
       cod = map["cod"],
       message = map["message"],
       cnt = map["cnt"],
-      list = DataConvertor().listMappable(map["list"]).map((e) => Forecast.fromJson(e)).toList(),
+      list = DataConverter().listMappable(map["list"]).map((e) => Forecast.fromJson(e)).toList(),
       city = City.fromJson(map["city"]);
 }
 
@@ -71,7 +71,7 @@ class Forecast {
   Forecast.fromJson(Map<String, dynamic> map):
         dt = map["dt"],
         main = Main.fromJson(map["main"]),
-        weather = DataConvertor().listMappable(map["weather"]).map((e) => Weather.fromJson(e)).toList(), //Car Weather est une liste imbriqué dans un liste
+        weather = DataConverter().listMappable(map["weather"]).map((e) => Weather.fromJson(e)).toList(), //Car Weather est une liste imbriqué dans un liste
         wind = Wind.fromJson(map["wind"]),
         clouds = Clouds.fromJson(map["clouds"]),
         visibility = map["visibility"],

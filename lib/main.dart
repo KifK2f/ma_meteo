@@ -18,7 +18,12 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.blue),
+        textTheme: TextTheme(
+          headlineLarge: TextStyle(fontSize: 75, fontWeight: FontWeight.bold, color: Colors.blue),
+          headlineMedium: TextStyle(fontSize: 30, color: Theme.of(context).primaryColorDark),
+          headlineSmall: const TextStyle(fontSize: 20, fontStyle: FontStyle.italic),
+        )
       ),
       home: HomeView(),
     );

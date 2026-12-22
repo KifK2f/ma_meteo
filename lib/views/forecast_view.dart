@@ -12,7 +12,12 @@ class ForecastView extends StatelessWidget {
       ? Center(child: Text("No Data"),)
       : Column(
       children: [
-          CurrentWeather(forecast: response!.list.first)
+          CurrentWeather(forecast: response!.list.first),
+        Expanded(child: ListView.separated(
+            itemBuilder: ((context, index) => Text(response!.list[index].main.temp.toString())),
+            separatorBuilder: ((c, i) => const Divider()),
+            itemCount: response!.cnt //CNT = count
+        ))
       ],
     );
   }
